@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- jQuery-4.0.0.min.js 연결 -->
+    <script src="/fronts/jQuery/jquery-4.0.0.min.js"></script>
+    <script src="/fronts/jQuery/jquery-ui.min.js"></script>
+    <!-- fonts.googleapis.com 연결 - icon -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <title>starlight layout</title>
+    <style>
+        * { padding: 0; margin: 0; box-sizing: content-box; }
+
+        html, body, html>body>div { width: 100%; height: 100%; }
+        html>body>div>* { border: 1px solid; text-align: center; }
+
+        html>body>div>div>footer { border-top: 1px solid green; }
+
+        /* header style */
+        header[name=head-contents-box] { user-select: none; }
+        /* header logo */
+        header[name=head-contents-box] > h2 { text-align: left; padding: 1.4% 0 0.3% 2.1%; display: flex; align-items: center; }
+        header[name=head-contents-box] > h2 > span.sub-h2-text { color: #888; font-size: .7em; padding: 1px 0 0 5px; }
+        
+        /* header search */
+        header[name=head-contents-box] > div[name=head-search-box] { display: flex; border: 1px solid #A48DF5; width: 249px; height: 25px; border-radius: 19px; justify-content: start; padding: 2px 0; }
+
+        header[name=head-contents-box] > div[name=head-search-box] > span[name=head-search-icon].material-symbols-outlined { padding-right: 1px; border: 1px solid #6C4FF6; border-radius: 50% 50%; margin: -1px 0 0 3px; }
+        
+        header[name=head-contents-box] > div[name=head-search-box] > input[type=text][name=head-search-inpt] { width: 186px; padding-left: 3px; margin-left: 3px; border: none; border-left: 1px solid #6C4FF6; }
+        header[name=head-contents-box] > div[name=head-search-box] > span[name=head-search-close].material-symbols-outlined {}
+
+        /* header menu tab*/
+        header[name=head-contents-box] > div[name=web-novel-menu] { margin: 10px 0 0 0; }
+        header[name=head-contents-box] > div[name=web-novel-menu] > ul.web-novel-tab { display: flex; height: 41px; list-style: none; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+        header[name=head-contents-box] > div[name=web-novel-menu] > ul.web-novel-tab > li.web-novel-tag { margin: 0 3px; width: 76px; height: 39px; line-height: 41px; color: #484848; }
+
+        header[name=head-contents-box] > div[name=web-novel-menu] > ul.web-novel-tab > li.web-novel-tag:hover { border-bottom: 3px solid #A48DF5; color: #A48DF5; }
+        
+        header[name=head-contents-box] > div[name=web-novel-menu] > ul.web-novel-tab > li.web-novel-tag.selected-tab,
+        header[name=head-contents-box] > div[name=web-novel-menu] > ul.web-novel-tab > li.web-novel-tag:active {
+            border-bottom: 3px solid #6C4FF6; font-weight: 550; color: #6C4FF6;
+        }
+
+        /* main contents style */
+        main[name=main-contents-box] { min-height: calc(100% - 57px); display: flex; justify-content: space-around; }
+        main[name=main-contents-box] > div { box-shadow: 0px 0px 10px #000; margin: 15px 0; }
+        main[name=main-contents-box] > div[name=main-novel-list] { width: 75%; }
+        main[name=main-contents-box] > div[name=novel-live-rank] { width: 20%; }
+    </style>
+    <script>
+    </script>
+</head>
+<body>
+    <div>
+        <div style="height: 100%; overflow: hidden auto">
+            <header name="head-contents-box">
+                <!-- header -->
+                <h2 class="set-icon-parent">
+                    <!-- logo -->
+                    <span class="material-symbols-outlined">book_2</span>
+                    LOGO
+                    <span class="sub-h2-text"> 웹소설∙장편 소설 </span>
+                </h2>
+
+                <div name="head-search-box">
+                    <span name="head-search-icon" class="material-symbols-outlined">search</span>
+                    <input type="text" name="head-search-inpt">
+                    <span name="head-search-close" class="material-symbols-outlined">close_small</span>
+                </div>
+
+                <div name="web-novel-menu">
+                    <!-- header menu -->
+                    <ul class="web-novel-tab">
+                        <li class="web-novel-tag selected-tab">전체</li>
+                        <li class="web-novel-tag">신작</li>
+                        <li class="web-novel-tag">연재중</li>
+                        <li class="web-novel-tag">완결</li>
+                    </ul>
+                </div>
+            </header>
+            <main name="main-contents-box">
+                <!-- main content -->
+                <div name="main-novel-list">
+                    <!-- <span class="web-novel-cont">총 <span>0</span></span> -->
+                </div>
+                <div name="novel-live-rank"></div>
+            </main>
+            <footer style="height: 57px;">
+                footer
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
