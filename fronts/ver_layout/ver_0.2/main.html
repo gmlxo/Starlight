@@ -7,7 +7,8 @@
     <script src="/fronts/jQuery/jquery-4.0.0.min.js"></script>
     <script src="/fronts/jQuery/jquery-ui.min.js"></script>
     <!-- fonts.googleapis.com 연결 - icon -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" /> -->
+     <link rel="stylesheet" href="/fronts/css/google-icon/google-icon-style.css" />
     <title>starlight layout</title>
     <style>
         * { padding: 0; margin: 0; box-sizing: content-box; }
@@ -23,13 +24,25 @@
         header[name=head-contents-box] > h2 { text-align: left; padding: 1.4% 0 0.3% 2.1%; display: flex; align-items: center; }
         header[name=head-contents-box] > h2 > span.sub-h2-text { color: #888; font-size: .7em; padding: 1px 0 0 5px; }
         
-        /* header search */
+        /* header search ver 1 */
+        /*
         header[name=head-contents-box] > div[name=head-search-box] { display: flex; border: 1px solid #A48DF5; width: 249px; height: 25px; border-radius: 19px; justify-content: start; padding: 2px 0; }
 
         header[name=head-contents-box] > div[name=head-search-box] > span[name=head-search-icon].material-symbols-outlined { padding-right: 1px; border: 1px solid #6C4FF6; border-radius: 50% 50%; margin: -1px 0 0 3px; }
         
         header[name=head-contents-box] > div[name=head-search-box] > input[type=text][name=head-search-inpt] { width: 186px; padding-left: 3px; margin-left: 3px; border: none; border-left: 1px solid #6C4FF6; }
+        header[name=head-contents-box] > div[name=head-search-box] > input[type=text][name=head-search-inpt]:focus { outline: none }
         header[name=head-contents-box] > div[name=head-search-box] > span[name=head-search-close].material-symbols-outlined {}
+        */
+        
+        /* header search ver 2 */
+        header[name=head-contents-box] > div[name=head-search-box_ver2] { display: flex; border: 1px solid #A48DF5; width: 249px; height: 25px; border-radius: 4px; justify-content: start; padding: 2px 0; }
+
+        header[name=head-contents-box] > div[name=head-search-box_ver2] > span[name=head-search-icon].material-symbols-outlined { border-radius: 50% 50%; margin: 1px 0 0 3px; }
+        
+        header[name=head-contents-box] > div[name=head-search-box_ver2] > input[type=text][name=head-search-inpt] { width: 194px; padding-left: 3px; border: none; font-size: 16px; }
+        header[name=head-contents-box] > div[name=head-search-box_ver2] > input[type=text][name=head-search-inpt]:focus { outline: none }
+        header[name=head-contents-box] > div[name=head-search-box_ver2] > span[name=head-search-close].material-symbols-outlined {}
 
         /* header menu tab*/
         header[name=head-contents-box] > div[name=web-novel-menu] { margin: 10px 0 0 0; }
@@ -64,7 +77,13 @@
                     <span class="sub-h2-text"> 웹소설∙장편 소설 </span>
                 </h2>
 
-                <div name="head-search-box">
+                <!-- <div name="head-search-box">
+                    <span name="head-search-icon" class="material-symbols-outlined">search</span>
+                    <input type="text" name="head-search-inpt">
+                    <span name="head-search-close" class="material-symbols-outlined">close_small</span>
+                </div> -->
+
+                <div name="head-search-box_ver2">
                     <span name="head-search-icon" class="material-symbols-outlined">search</span>
                     <input type="text" name="head-search-inpt">
                     <span name="head-search-close" class="material-symbols-outlined">close_small</span>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="kr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show a page of a book</title>
+    <script src="/fronts/jQuery/jquery-4.0.0.min.js"></script>
+    <script src="/fronts/jQuery/jquery-ui.min.js"></script>
+    <!-- 
+    Ex) 
+    img url :https://images.squarespace-cdn.com/content/v1/52537290e4b0e53491ea5c01/1652298540583-QR8HP2TMVB8OSZVIRL6Y/book-typesetting-designer.jpg
+    -->
+    <style>
+        /* :root {
+            1.414 : 1
+            --page-height-value: 100cqh;
+        } */
+        * { margin: 0; padding: 0; box-sizing: content-box; }
+        div { border: 1px solid #ababab; }
+        html, body, div.backgrand { width: calc(100% - 1px); height: calc(100% - 1px); }
+
+        div.backgrand {
+            position: relative;
+
+            justify-items: center; 
+            align-items: center;
+        }
+
+        div.book {
+            position: absolute;
+
+            bottom: 3%;
+
+            display: flex;
+            flex-wrap: nowrap;
+            justify-items: center; 
+            align-items: center;
+
+            border-color: burlywood;
+
+            /* overflow-y: auto; */
+
+            width: 80%;
+            height: 90%;
+
+            container-type: size;
+
+            --page-height-value: 97cqh;
+            --page-max-height-value: 80%;
+            --page-max-width-value: 50% /* 50cqh */;
+        }
+
+        div.page {
+            border-color: #000;
+
+            width: var(--page-max-width-value);
+            max-height: var(--page-max-height-value);
+            aspect-ratio: 1 / 1.414; /* 너비와 높이 비율을 정의 */
+            
+            flex-shrink: 1;
+
+            font-size: 3cqh;
+
+            overflow: hidden;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+    </style>
+    <script>
+        function _$ShowAExImg() {
+            window.open("https://images.squarespace-cdn.com/content/v1/52537290e4b0e53491ea5c01/1652298540583-QR8HP2TMVB8OSZVIRL6Y/book-typesetting-designer.jpg")
+        }
+
+        $(document).ready(function() {
+            pageFont = document.querySelector(".page.right-page")
+            page     = document.querySelector(".page.left-page");
+
+            var div_page_click_event = false;
+            
+            $("div.page").on("click", function(e) {
+                if(div_page_click_event) {
+                    console.log("element.offsetX : " + e.offsetX, "element.offsetY : " + e.offsetY);
+                    console.log("width : " + $(e.currentTarget).width(), "height : " + $(e.currentTarget).height());
+                    console.log("width/2 : " + ($(e.currentTarget).width()/2), "height/2 : " + ($(e.currentTarget).height()/2));
+                    console.error(e);
+                    console.log("left page YN : "  + e.target.classList.contains("left-page"), 
+                                "right page YN : " + e.target.classList.contains("right-page"));
+                }
+            });
+
+            // _$writeContentInABook();
+
+            $(window).resize(function() {
+                console.error("page resize");
+                // _$writeContentInABook();
+            });
+        });
+
+        const tempStoryText = "임시1 임시2 임시3 임시4 임시5 임시6 임시7 임시8 임시9 임시10 임시11 임시12 임시13 임시14 임시15 임시16 임시17 임시18 임시19 임시20 임시21 임시22 임시23 임시24 임시25 임시26 임시27 임시28 임시29 임시30 임시31 임시32 임시33 임시34 임시35 임시36 임시37 임시38 임시39 임시40 임시41 임시42 임시43 임시44 임시45 임시46 임시47 임시48 임시49 임시50 임시51 임시52 임시53 임시54 임시55 임시56 임시57 임시58 임시59 임시60 임시61 임시62 임시63 임시64 임시65 임시66 임시67 임시68 임시69 임시70 임시71 임시72 임시73 임시74 임시75 임시76 임시77 임시78 임시79 임시80 임시81 임시82 임시83 임시84 임시85 임시86 임시87 임시88 임시89 임시90 임시91 임시92 임시93 임시94 임시95 임시96 임시97 임시98 임시99 임시100 임시101 임시102 임시103 임시104 임시105 임시106 임시107 임시108 임시109 임시110 임시111 임시112 임시113 임시114 임시115 임시116 임시117 임시118 임시119 임시120 임시121 임시122 임시123 임시124 임시125 임시126 임시127 임시128 임시129 임시130 임시131 임시132 임시133 임시134 임시135 임시136 임시137 임시138 임시139 임시140 임시141 임시142 임시143 임시144 임시145 임시146 임시147 임시148 임시149 임시150 임시151 임시152 임시153 임시154 임시155 임시156 임시157 임시158 임시159 임시160 임시161 임시162 임시163 임시164 임시165 임시166 임시167 임시168 임시169 임시170 임시171 임시172 임시173 임시174 임시175 임시176 임시177 임시178 임시179 임시180 임시181 임시182 임시183 임시184 임시185 임시186 임시187 임시188 임시189 임시190 임시191 임시192 임시193 임시194 임시195 임시196 임시197 임시198 임시199 임시200 임시201 임시202 임시203 임시204 임시205 임시206 임시207 임시208 임시209 임시210 임시211 임시212 임시213 임시214 임시215 임시216 임시217 임시218 임시219 임시220 임시221 임시222 임시223 임시224 임시225 임시226 임시227 임시228 임시229 임시230 임시231 임시232 임시233 임시234 임시235 임시236 임시237 임시238 임시239 임시240 임시241 임시242 임시243 임시244 임시245 임시246 임시247 임시248 임시249 임시250 임시251 임시252 임시253 임시254 임시255 임시256 임시257 임시258 임시259 임시260 임시261 임시262 임시263 임시264 임시265 임시266 임시267 임시268 임시269 임시270 임시271 임시272 임시273 임시274 임시275 임시276 임시277 임시278 임시279 임시280 임시281 임시282 임시283 임시284 임시285 임시286 임시287 임시288 임시289 임시290 임시291 임시292 임시293 임시294 임시295 임시296 임시297 임시298 임시299 임시300 임시301 임시302 임시303 임시304 임시305 임시306 임시307 임시308 임시309 임시310 임시311 임시312 임시313 임시314 임시315 임시316 임시317 임시318 임시319 임시320 임시321 임시322 임시323 임시324 임시325 임시326 임시327 임시328 임시329 임시330 임시331 임시332 임시333 임시334 임시335 임시336 임시337 임시338 임시339 임시340 임시341 임시342 임시343 임시344 임시345 임시346 임시347 임시348 임시349 임시350 임시351 임시352 임시353 임시354 임시355 임시356 임시357 임시358 임시359 임시360 임시361 임시362 임시363 임시364 임시365 임시366 임시367 임시368 임시369 임시370 임시371 임시372 임시373 임시374 임시375 임시376 임시377 임시378 임시379 임시380 임시381 임시382 임시383 임시384 임시385 임시386 임시387 임시388 임시389 임시390 임시391 임시392 임시393 임시394 임시395 임시396 임시397 임시398 임시399 임시400 임시401 임시402 임시403 임시404 임시405 임시406 임시407 임시408 임시409 임시410 임시411 임시412 임시413 임시414 임시415 임시416 임시417 임시418 임시419 임시420 임시421 임시422 임시423 임시424 임시425 임시426 임시427 임시428 임시429 임시430 임시431 임시432 임시433 임시434 임시435 임시436 임시437 임시438 임시439 임시440 임시441 임시442 임시443 임시444 임시445 임시446 임시447 임시448 임시449 임시450 임시451 임시452 임시453 임시454 임시455 임시456 임시457 임시458 임시459 임시460 임시461 임시462 임시463 임시464 임시465 임시466 임시467 임시468 임시469 임시470 임시471 임시472 임시473 임시474 임시475 임시476 임시477 임시478 임시479 임시480 임시481 임시482 임시483 임시484 임시485 임시486 임시487 임시488 임시489 임시490 임시491 임시492 임시493 임시494 임시495 임시496 임시497 임시498 임시499 임시500 임시501 임시502 임시503 임시504 임시505 임시506 임시507 임시508 임시509 임시510 임시511 임시512 임시513 임시514 임시515 임시516 임시517 임시518 임시519 임시520 임시521 임시522 임시523 임시524 임시525 임시526 임시527 임시528 임시529 임시530 임시531 임시532 임시533 임시534 임시535 임시536 임시537 임시538 임시539 임시540 임시541 임시542 임시543 임시544 임시545 임시546 임시547 임시548 임시549 임시550 임시551 임시552 임시553 임시554 임시555 임시556 임시557 임시558 임시559 임시560 임시561 임시562 임시563 임시564 임시565 임시566 임시567 임시568 임시569 임시570 임시571 임시572 임시573 임시574 임시575 임시576 임시577 임시578 임시579 임시580 임시581 임시582 임시583 임시584 임시585 임시586 임시587 임시588 임시589 임시590 임시591 임시592 임시593 임시594 임시595 임시596 임시597 임시598 임시599 임시600 임시601 임시602 임시603 임시604 임시605 임시606 임시607 임시608 임시609 임시610 임시611 임시612 임시613 임시614 임시615 임시616 임시617 임시618 임시619 임시620 임시621 임시622 임시623 임시624 임시625 임시626 임시627 임시628 임시629 임시630 임시631 임시632 임시633 임시634 임시635 임시636 임시637 임시638 임시639 임시640 임시641 임시642 임시643 임시644 임시645 임시646 임시647 임시648 임시649 임시650 임시651 임시652 임시653 임시654 임시655 임시656 임시657 임시658 임시659 임시660 임시661 임시662 임시663 임시664 임시665 임시666 임시667 임시668 임시669 임시670 임시671 임시672 임시673 임시674 임시675 임시676 임시677 임시678 임시679 임시680 임시681 임시682 임시683 임시684 임시685 임시686 임시687 임시688 임시689 임시690 임시691 임시692 임시693 임시694 임시695 임시696 임시697 임시698 임시699 임시700 임시701 임시702 임시703 임시704 임시705 임시706 임시707 임시708 임시709 임시710 임시711 임시712 임시713 임시714 임시715 임시716 임시717 임시718 임시719 임시720 임시721 임시722 임시723 임시724 임시725 임시726 임시727 임시728 임시729 임시730 임시731 임시732 임시733 임시734 임시735 임시736 임시737 임시738 임시739 임시740 임시741 임시742 임시743 임시744 임시745 임시746 임시747 임시748 임시749 임시750 임시751 임시752 임시753 임시754 임시755 임시756 임시757 임시758 임시759 임시760 임시761 임시762 임시763 임시764 임시765 임시766 임시767 임시768 임시769 임시770 임시771 임시772 임시773 임시774 임시775 임시776 임시777 임시778 임시779 임시780 임시781 임시782 임시783 임시784 임시785 임시786 임시787 임시788 임시789 임시790 임시791 임시792 임시793 임시794 임시795 임시796 임시797 임시798 임시799 임시800 임시801 임시802 임시803 임시804 임시805 임시806 임시807 임시808 임시809 임시810 임시811 임시812 임시813 임시814 임시815 임시816 임시817 임시818 임시819 임시820 임시821 임시822 임시823 임시824 임시825 임시826 임시827 임시828 임시829 임시830 임시831 임시832 임시833 임시834 임시835 임시836 임시837 임시838 임시839 임시840 임시841 임시842 임시843 임시844 임시845 임시846 임시847 임시848 임시849 임시850 임시851 임시852 임시853 임시854 임시855 임시856 임시857 임시858 임시859 임시860 임시861 임시862 임시863 임시864 임시865 임시866 임시867 임시868 임시869 임시870 임시871 임시872 임시873 임시874 임시875 임시876 임시877 임시878 임시879 임시880 임시881 임시882 임시883 임시884 임시885 임시886 임시887 임시888 임시889 임시890 임시891 임시892 임시893 임시894 임시895 임시896 임시897 임시898 임시899 임시900 임시901 임시902 임시903 임시904 임시905 임시906 임시907 임시908 임시909 임시910 임시911 임시912 임시913 임시914 임시915 임시916 임시917 임시918 임시919 임시920 임시921 임시922 임시923 임시924 임시925 임시926 임시927 임시928 임시929 임시930 임시931 임시932 임시933 임시934 임시935 임시936 임시937 임시938 임시939 임시940 임시941 임시942 임시943 임시944 임시945 임시946 임시947 임시948 임시949 임시950 임시951 임시952 임시953 임시954 임시955 임시956 임시957 임시958 임시959 임시960 임시961 임시962 임시963 임시964 임시965 임시966 임시967 임시968 임시969 임시970 임시971 임시972 임시973 임시974 임시975 임시976 임시977 임시978 임시979 임시980 임시981 임시982 임시983 임시984 임시985 임시986 임시987 임시988 임시989 임시990 임시991 임시992 임시993 임시994 임시995 임시996 임시997 임시998 임시999 ";
+        let testingValue = [];
+
+        function _$writeContentInABook() {
+            const page = document.querySelector(".page");
+            const result = paginateText(
+                // "여기에 아주 긴 텍스트를 입력합니다.",
+                tempStoryText,
+                page
+            ).then( function(e) {
+                console.log(e);
+                page.textContent = e.page[0];
+                testingValue = e.page
+                // alert("작업 완료");
+            });
+
+                // for(var i=0; i<result.length; i++) {
+                //     if(page.length > i) {
+                //         page[i].textContent = result[i];
+                //     }
+                // }
+        }
+
+        async function tapingText(params, page) {
+            var paramToByte = param.getB
+        }
+
+        /* 공백으로 구분 */
+        async function paginateText(text, page) {
+            const words = text.split(/(\s+)/);
+            const pages = [];
+
+            let currentPage = "";
+            var i = 0;
+
+            console.log("paginateText for loop word of words start");
+            for (const word of words) {
+                //const testText = currentPage + word;
+
+                if (page.scrollHeight > page.clientHeight && currentPage) { // 이게 잘못된거 아님?
+                    pages.push(currentPage);
+                    currentPage = word.trimStart();
+                } else {
+                    currentPage += word;
+                }
+
+                console.log(i++, (currentPage.length > 12)?
+                                    currentPage.substr(0, 41) + "... " + currentPage.substr(currentPage.length -6, currentPage.length): 
+                                    currentPage);
+            }
+
+            console.log("paginateText for loop word of words end");
+
+            if (currentPage) { // 마지막 남은 값 넣어줌
+                pages.push(currentPage);
+            }
+
+            console.log("paginateText", pages);
+            return {"page": pages, "scrollHeight":page.scrollHeight, "clientHeight":page.clientHeight};
+        }
+
+        function _$fnHasBatchim(char) {
+            console.log("_$fnHasBatchim :", char);
+
+            const code = char.charCodeAt(0);
+
+            if (code < 0xAC00 || code > 0xD7A3) {
+                return false;
+            }
+
+            return (code - 0xAC00) % 28 !== 0;
+        }
+
+        /**
+         * 임시 코드
+         * '0' 8.20312
+         * '1' 4.64844
+         * '2' 6.9375
+         * '3' 6.97656
+         * '4' 7.22656
+         * '5' 6.49219
+         * '6' 7.21094
+         * '7' 6.375
+         * '8' 7.48438
+         * '9' 7.21094
+         * ' ' 3.4356904000000004
+         */
+        var pageFont, page;
+
+        function _$fnGetFontWidth(n) { // 임시
+            testingValue = tempStoryText.split(/([0-9가-핳a-zA-Z])/);
+
+            var divWidth = 0
+              , fontCount = 0
+              , lastAdded = 0
+              , fontSize = parseFloat($(page).css("font-size"))
+              , numFontRatio = fontSize/13.0139;
+            // default number font-size : 3cqh('13.0139px')
+            var numWidth = [8.20312, 4.64844, 6.9375, 6.97656, 7.22656, 6.49219, 7.21094, 6.375, 7.48438, 7.21094, 3.4356904000000004];
+
+            for (let text of testingValue) {
+                if(text == "" || text == null) continue;
+                
+                if(text.match(/[가-핳]/)) {
+                    lastAdded = fontSize * 0.864;
+                } else if(text.match(/[0-9]/)) {
+                    lastAdded = numWidth[parseInt(text)] * numFontRatio;
+                } else if(text.match(/[\s]/)) { // 공백
+                    lastAdded = numWidth[10] * numFontRatio;
+                // } else {
+                //     divWidth += fontSize * 0.864;
+                }
+
+                divWidth += lastAdded;
+                console.log(fontCount + " text : " + text, "divWidth : " + divWidth);
+
+                if(n != -1 && divWidth > n) {
+                    break;
+                }
+
+                fontCount++;
+            }
+
+            console.log("fontCount : " + fontCount, "divWidth : " + divWidth);
+            
+            return { "divWidth": divWidth-lastAdded, "fontCount": fontCount-1 };
+        }
+    </script>
+</head>
+<body>
+    <div class="backgrand">
+        <div class="book">
+            <div class="page left-page"> </div>
+            <div class="page right-page"> </div>
+        </div>
+    </div>
+</body>
+</html>
